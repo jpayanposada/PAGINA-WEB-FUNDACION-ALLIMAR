@@ -1,4 +1,5 @@
 <?php include 'includes/header.php'; ?>
+<?php include 'includes/accessibility-tools.php'; ?>
 
 <main class="pt-5 mt-4">
     <section id="nosotros" class="py-5">
@@ -51,4 +52,5 @@
     </section>
 </main>
 
+<script src="js/accessibility.js"></script>
 <?php include 'includes/footer.php'; ?>

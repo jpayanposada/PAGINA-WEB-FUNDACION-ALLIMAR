@@ -36,28 +36,29 @@
             </div>
         </div>
 
-        <div class="row text-center mt-5 pt-4 border-top">
-            <div class="col-12 mb-4">
-                <h3 class="fw-bold">Nuestros Valores</h3>
+       <div class="row text-center mt-5 pt-4 border-top">
+    <div class="col-12 mb-4">
+        <h2 class="display-6 fw-bold">Nuestros Valores</h2>
+    </div>
+    <?php 
+    $valores = [
+        ['titulo' => 'Inclusión', 'desc' => 'Valoramos la diversidad y el acceso para todos.', 'icon' => 'fa-solid fa-handshake', 'color' => '#0056b3'],
+        ['titulo' => 'Solidaridad', 'desc' => 'Nos mueve el deseo de ayudar y apoyar a los demás.', 'icon' => 'fa-solid fa-hand-holding-heart', 'color' => '#e63946'],
+        ['titulo' => 'Compromiso', 'desc' => 'Trabajamos con pasión por metas sostenibles.', 'icon' => 'fa-solid fa-check-to-slot', 'color' => '#43aa8b'],
+        ['titulo' => 'Transparencia', 'desc' => 'Actuamos con honestidad en cada uno de nuestros procesos.', 'icon' => 'fa-solid fa-user-shield', 'color' => '#577590']
+    ];
+    foreach($valores as $v): ?>
+    <div class="col-md-3 mb-4">
+        <div class="p-3">
+            <div class="mb-3">
+                <i class="<?= $v['icon'] ?> display-4" style="color: <?= $v['color'] ?>;"></i>
             </div>
-            <?php 
-            $valores = [
-                ['titulo' => 'Inclusión', 'desc' => 'Valoramos la diversidad y el acceso para todos.', 'icon' => '🤝'],
-                ['titulo' => 'Solidaridad', 'desc' => 'Nos mueve el deseo de ayudar y apoyar a los demás.', 'icon' => '❤️'],
-                ['titulo' => 'Compromiso', 'desc' => 'Trabajamos con pasión por metas sostenibles.', 'icon' => '✅'],
-                ['titulo' => 'Transparencia', 'desc' => 'Actuamos con honestidad en cada uno de nuestros procesos.', 'icon' => '🛡️']
-            ];
-            foreach($valores as $v): ?>
-            <div class="col-md-3 mb-4">
-                <div class="p-3">
-                    <div class="fs-1 mb-2"><?= $v['icon'] ?></div>
-                    <h5 class="fw-bold"><?= $v['titulo'] ?></h5>
-                    <p class="small text-muted"><?= $v['desc'] ?></p>
-                </div>
-            </div>
-            <?php endforeach; ?>
+            <h5 class="fw-bold"><?= $v['titulo'] ?></h5>
+            <p class="small text-muted"><?= $v['desc'] ?></p>
         </div>
     </div>
+    <?php endforeach; ?>
+</div>
 </section>
 
 <section id="programas" class="py-5 bg-light">
@@ -90,4 +91,84 @@
     </div>
 </section>
 
+    <section id="contacto" class="py-5 bg-white">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="display-6 fw-bold">Contáctanos</h2>
+                <div class="divider mx-auto my-3"></div>
+                <p class="text-muted">Estamos aquí para escucharte. ¡Escríbenos!</p>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="p-5 rounded-4 shadow-sm bg-light">
+                        <div class="row g-4">
+                            
+                        <div class="col-md-6 border-end">
+                            <h4 class="fw-bold mb-4">Información de Contacto</h4>
+                            
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="me-3 text-primary" style="width: 40px; text-align: center;">
+                                    <i class="fa-solid fa-location-dot fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Ubicación</h6>
+                                    <p class="text-muted small mb-0">Calle 113B # 64-68, Medellín, Colombia</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="me-3 text-primary" style="width: 40px; text-align: center;">
+                                    <i class="fa-solid fa-envelope fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Correo Electrónico</h6>
+                                    <p class="text-muted small mb-0">contacto@fundacionallimar.org</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-0">
+                                <div class="me-3 text-primary" style="width: 40px; text-align: center;">
+                                    <i class="fa-solid fa-phone fs-4"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Teléfono</h6>
+                                    <p class="text-muted small mb-0">+57 3045673816</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 ps-md-5">
+                            <h4 class="fw-bold mb-4">Nuestras redes sociales</h4>
+                            
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="bg-white p-3 rounded-circle shadow-sm me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="25" alt="Instagram">
+                                </div>
+                                <div>
+                                    <p class="mb-0 small fw-bold text-muted">Instagram</p>
+                                    <a href="https://instagram.com/allimarfundacion" target="_blank" class="text-decoration-none contact-link">@allimarfundacion</a>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center mb-0">
+                                <div class="bg-white p-3 rounded-circle shadow-sm me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" width="25" alt="WhatsApp">
+                                </div>
+                                <div>
+                                    <p class="mb-0 small fw-bold text-muted">WhatsApp</p>
+                                    <a href="https://wa.me/573107037220" target="_blank" class="text-decoration-none contact-link">+57 310 7037220</a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div> 
+                </div> 
+            </div>
+        </div>
+    </div>
+</section>
+
+<?php include 'includes/accessibility-tools.php'; ?>
+<script src="js/accessibility.js"></script>
 <?php include 'includes/footer.php'; ?>

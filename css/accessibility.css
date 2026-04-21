@@ -1,0 +1,234 @@
+.accessibility-toolbar {
+    position: fixed;
+    right: 20px;
+    top: 40%;
+    transform: translateY(-30%);
+    z-index: 1000;
+    background: #1a94c1;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    isolation: isolate; /* Asegura que el toolbar se mantenga aislado */
+    mix-blend-mode: normal; /* Evita que se mezcle con el fondo */
+}
+
+.accessibility-toggle {
+    background: var(--brand);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 45px; /* Ancho fijo para hacerlo cuadrado */
+    height: 45px; /* Alto fijo para hacerlo cuadrado */
+    border-radius: 8px; /* Bordes redondeados pero cuadrado */
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    display: flex; /* Para centrar el ícono */
+    align-items: center;
+    justify-content: center;
+}
+
+.accessibility-toggle:hover {
+    transform: scale(1.1);
+}
+
+.accessibility-menu {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 250px;
+}
+
+.accessibility-menu.show {
+    display: block;
+}
+
+.accessibility-menu h3 {
+    color: var(--brand);
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.accessibility-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.accessibility-button {
+    background: none;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.accessibility-button:hover {
+    background: var(--brand);
+    color: white;
+    border-color: var(--brand);
+}
+
+/* ==================== ALTO CONTRASTE - VERSIÓN REACTIVA ==================== */
+/* Estilos base para el modo normal */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --link-color: #0066cc;
+}
+
+/* Clases de utilidad para las funciones de accesibilidad */
+.high-contrast {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+/* Evitar que el toolbar se invierta en modo alto contraste */
+.high-contrast .accessibility-toolbar {
+    filter: invert(1) hue-rotate(180deg); /* Revierte el efecto de inversión para el toolbar */
+    background: #333 !important; /* Fondo oscuro para mejor visibilidad */
+}
+
+.high-contrast .accessibility-toggle {
+    background: var(--brand) !important;
+    color: white !important;
+}
+
+.high-contrast .accessibility-menu {
+    background: #333 !important;
+    color: white !important;
+}
+
+.high-contrast .accessibility-button {
+    border-color: #555 !important;
+    color: white !important;
+}
+
+.high-contrast .accessibility-button:hover {
+    background: var(--brand) !important;
+}
+
+.dyslexic-font {
+    font-family: 'OpenDyslexic', Arial, sans-serif;
+}
+
+.highlight-links a {
+    background: yellow !important;
+    color: black !important;
+    text-decoration: underline !important;
+}
+
+/* ==================== MODO DISLEXIA MEJORADO ==================== */
+.dyslexic-font,
+.dyslexic-font *:not(i):not(.fa):not(.fas):not(.fab):not(.far):not(.accessibility-icon) {
+    font-family: 'OpenDyslexic', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', 'Trebuchet MS', Arial, sans-serif !important;
+    letter-spacing: 0.05em !important;
+    word-spacing: 0.1em !important;
+    line-height: 1.6 !important;
+}
+
+/* Texto más legible */
+.dyslexic-font p,
+.dyslexic-font li,
+.dyslexic-font span:not(.exclude),
+.dyslexic-font div:not(.exclude),
+.dyslexic-font .texto {
+    font-weight: 500 !important;
+}
+
+/* Títulos más destacados y con subrayado (ayuda a mantener el enfoque) */
+.dyslexic-font h1,
+.dyslexic-font h2,
+.dyslexic-font h3,
+.dyslexic-font h4,
+.dyslexic-font h5,
+.dyslexic-font h6 {
+    font-weight: 800 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 8px !important;
+    text-decoration-thickness: 3px !important;
+}
+
+/* Mejor espaciado entre párrafos */
+.dyslexic-font p {
+    margin-bottom: 1.3em !important;
+}
+
+/* Botones y enlaces más legibles */
+.dyslexic-font button,
+.dyslexic-font a:not(.exclude) {
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+}
+
+/* Evitar que afecte a los iconos del toolbar */
+.dyslexic-font .accessibility-toolbar i,
+.dyslexic-font .accessibility-toolbar .fa,
+.dyslexic-font .accessibility-toolbar .fas,
+.dyslexic-font .accessibility-toolbar .fab,
+.dyslexic-font .accessibility-toolbar .far {
+    font-family: "Font Awesome 6 Free" !important;
+    letter-spacing: normal !important;
+    font-weight: normal !important;
+}
+
+/* Texto justificado para mejor lectura */
+.dyslexic-font p,
+.dyslexic-font .text-content {
+    text-align: justify !important;
+}
+
+/* Evitar palabras muy largas que se salgan */
+.dyslexic-font p,
+.dyslexic-font li,
+.dyslexic-font span {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+/* Mejorar visibilidad del botón cuando está activo */
+#toggleDyslexicFont.dyslexic-active,
+.accessibility-button.dyslexic-active {
+    background-color: #2ecc71 !important;
+    color: white !important;
+    border-color: #27ae60 !important;
+}
+
+/* Tooltip opcional para indicar que está activo */
+.dyslexic-font .accessibility-toolbar::after {
+    content: "🔓 Modo dislexia activo";
+    position: absolute;
+    right: 100%;
+    top: 10px;
+    background: #2ecc71;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    margin-right: 10px;
+    font-family: Arial, sans-serif;
+}
+
+.highlight-links a {
+    background: yellow !important;
+    color: black !important;
+    text-decoration: underline !important;
+}
+
+/* Estilos responsivos */
+@media (max-width: 768px) {
+    .accessibility-toolbar {
+        right: 10px;
+    }
+    
+    .accessibility-menu {
+        width: 200px;
+    }
+}
+
